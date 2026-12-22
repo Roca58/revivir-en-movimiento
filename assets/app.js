@@ -1,5 +1,10 @@
 (function(){
 var d=document,r=d.documentElement;
+// Recordar idioma: si eligio ingles y vuelve a entrar desde fuera del sitio, abrir en ingles.
+var sw=d.querySelector('a.lang');
+if(sw){sw.addEventListener('click',function(){localStorage.setItem('lang',r.lang==='en'?'es':'en')});
+var base=new URL(sw.getAttribute('href'),location.href),dentro=d.referrer.indexOf(base.origin+'/revivir-en-movimiento/')===0;
+if(r.lang==='es'&&localStorage.getItem('lang')==='en'&&!dentro){location.replace(sw.href+location.hash);return}}
 var t=localStorage.getItem('theme');if(t)r.dataset.theme=t;
 var tb=d.getElementById('theme');if(tb)tb.onclick=function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;localStorage.setItem('theme',n)};
 var b=d.querySelector('.burger'),m=d.getElementById('menu');
