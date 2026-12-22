@@ -2,7 +2,10 @@
 var d=document,r=d.documentElement;
 // Recordar idioma: si eligio ingles y vuelve a entrar desde fuera del sitio, abrir en ingles.
 var sw=d.querySelector('a.lang');
-if(sw){sw.addEventListener('click',function(){localStorage.setItem('lang',r.lang==='en'?'es':'en')});
+if(sw){sw.addEventListener('click',function(){localStorage.setItem('lang',r.lang==='en'?'es':'en');
+// ir a la misma seccion que se esta viendo (p. ej. Acerca de)
+var sec='';d.querySelectorAll('section[id]').forEach(function(x){var b=x.getBoundingClientRect();if(b.top<innerHeight/2&&b.bottom>100)sec='#'+x.id});
+sw.href=sw.href.split('#')[0]+sec});
 var base=new URL(sw.getAttribute('href'),location.href),dentro=d.referrer.indexOf(base.origin+'/revivir-en-movimiento/')===0;
 if(r.lang==='es'&&localStorage.getItem('lang')==='en'&&!dentro){location.replace(sw.href+location.hash);return}}
 var t=localStorage.getItem('theme');if(t)r.dataset.theme=t;
