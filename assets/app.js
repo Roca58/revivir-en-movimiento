@@ -7,7 +7,7 @@ if(b)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-
 var cards=[].slice.call(d.querySelectorAll('.ex-grid .ex')),q=d.getElementById('q'),lv=d.getElementById('lv'),chips=d.querySelectorAll('.chip'),cnt=d.getElementById('count'),f='all';
 function go(){var s=q?q.value.toLowerCase().trim():'',l=lv?lv.value:'',n=0;
 cards.forEach(function(c){var ok=(f==='all'||c.dataset.zona===f)&&(!l||c.dataset.nivel===l)&&(!s||c.dataset.text.indexOf(s)>-1);c.style.display=ok?'':'none';if(ok)n++});
-if(cnt)cnt.textContent=n+' ejercicios'}
+if(cnt)cnt.textContent=n+(r.lang==='en'?' exercises':' ejercicios')}
 if(q){q.oninput=go;lv.onchange=go;chips.forEach(function(c){c.onclick=function(){chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');f=c.dataset.f;go()}});go()}
 d.querySelectorAll('.vfacade').forEach(function(b){b.onclick=function(){var i=d.createElement('iframe');i.src=b.dataset.src;i.width=b.dataset.w;i.height=b.dataset.h;i.style.cssText='border:none;overflow:hidden;max-width:100%';i.setAttribute('allowfullscreen','true');i.setAttribute('allow','autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');i.loading='lazy';b.replaceWith(i)}});
 })();
