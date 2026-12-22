@@ -4,7 +4,10 @@ var d=document,r=d.documentElement;
 var sw=d.querySelector('a.lang');
 if(sw){sw.addEventListener('click',function(){localStorage.setItem('lang',r.lang==='en'?'es':'en');
 // ir a la misma seccion que se esta viendo (p. ej. Acerca de)
-var sec='';d.querySelectorAll('section[id]').forEach(function(x){var b=x.getBoundingClientRect();if(b.top<innerHeight/2&&b.bottom>100)sec='#'+x.id});
+var sec='',h=location.hash&&d.getElementById(location.hash.slice(1)),hb=h&&h.getBoundingClientRect();
+if(hb&&hb.top<innerHeight&&hb.bottom>100){sec=location.hash}else{
+var fin=scrollY+innerHeight>=r.scrollHeight-5;
+d.querySelectorAll('section[id]').forEach(function(x){var b=x.getBoundingClientRect();if(b.top<(fin?innerHeight:innerHeight/2)&&b.bottom>100)sec='#'+x.id})}
 sw.href=sw.href.split('#')[0]+sec});
 var base=new URL(sw.getAttribute('href'),location.href),dentro=d.referrer.indexOf(base.origin+'/revivir-en-movimiento/')===0;
 if(r.lang==='es'&&localStorage.getItem('lang')==='en'&&!dentro){location.replace(sw.href+location.hash);return}}
