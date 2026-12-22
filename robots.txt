@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://roca58.github.io/revivir-en-movimiento/sitemap.xml
