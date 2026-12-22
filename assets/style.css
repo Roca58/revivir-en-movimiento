@@ -41,3 +41,11 @@ footer{border-top:1px solid var(--bd);padding:32px 0;color:var(--mut);font-size:
 .vgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.vid{text-align:center}
 .vfacade{width:100%;min-height:260px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1d4ed8,#0b1220);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .vfacade span{font-size:3rem}.vid iframe{display:block;margin:0 auto}.vid .body{text-align:left}
+.thumb .mini{height:100%;width:100%}
+.inter{display:grid;grid-template-columns:minmax(120px,240px) minmax(100px,220px) 1fr;gap:20px;align-items:start;margin-top:24px}
+.espina,.cuerpo{width:100%;height:auto}.v{cursor:pointer;fill:#d6c7a1;stroke:#7c6a4d;stroke-width:.6}.v text{fill:var(--fg);stroke:none;font-size:10px}
+.v:hover,.v:focus{fill:#fdba74;outline:none}.v.on{fill:#f97316}.cuerpo [data-z].on{fill:#f97316}.ficha{padding:18px;margin-bottom:16px}.ficha h2{font-size:1.25rem}
+.alarma{background:#fee2e2;color:#7f1d1d;border-radius:10px;padding:10px 14px}
+@media(max-width:800px){.inter{grid-template-columns:1fr 1fr}#detalle{grid-column:1/-1}}
+.v rect[fill=transparent]{stroke:none}
+@media(max-width:480px){.brand{font-size:1rem}}
